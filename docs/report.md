@@ -48,7 +48,7 @@ Myron takes a picture of a leaky ceiling to attach to one of his tasks when offl
 
 #### Planera
 
-Planera is a construction scheduling and project-planning platform. Its relevant features for our system are its focus on field execution, task-level progress tracking, and connecting office planning with work performed in the field. Planera allows field users to view schedules, update progress, and monitor changes from the jobsite. It also provides a mobile/iPad experience so field personnel can interact with project information while working.
+Planera is a construction scheduling and project-planning platform. Its relevant features for our system are its focus on field execution, task-level progress tracking, and connecting office planning with work performed in the field. Planera allows field users to view schedules, update progress, and monitor changes from the jobsite. It also provides a mobile/iPad experience so field personnel can interact with project information while working. [3]
 
 Planera does provide a mobile experience for those in the field. Our system will focus on this component of the system. Users will be able to see their assigned tasks, complete or check off work, and provide information about completed work. Both mobile experiences emphasize making fieldwork information accessible at the worksite rather than requiring workers to return to an office. Planera's field schedules similarly allow users to update progress and track the status of field activities.
 
@@ -58,7 +58,7 @@ An important capability for our application is offline task completion. If a wor
 
 #### FieldAware
 
-FieldAware is a field-service management platform designed around mobile workers completing assigned jobs. Its mobile application allows field personnel to receive assigned jobs, view job and task information, update job status, capture photos and other documentation, and complete work from an Android or iOS device. FieldAware also supports offline operation, allowing fieldworkers to continue working when a network connection is unavailable.
+FieldAware is a field-service management platform designed around mobile workers completing assigned jobs. Its mobile application allows field personnel to receive assigned jobs, view job and task information, update job status, capture photos and other documentation, and complete work from an Android or iOS device. FieldAware also supports offline operation, allowing fieldworkers to continue working when a network connection is unavailable. [1]
 
 Our system will share many of FieldAware's core field-work interactions. Users will be able to view assigned tasks, complete or check off tasks, track task status, and upload photos documenting their work. Both applications are designed around giving fieldworkers the information they need directly on a mobile device rather than requiring them to return to an office. FieldAware's mobile application also allows workers to access assigned jobs and update their status from the field. They both will support offline synchronization capabilities.
 
@@ -68,7 +68,7 @@ Our system is more narrowly focused on employees completing assigned work within
 
 #### Siemens COMOS Mobile Worker
 
-COMOS Mobile Worker provides a mobile interface for workers performing maintenance and inspection activities in industrial environments. Relevant features include task assignments, mobile inspection and safety checklists, photo/video documentation, task-status updates, and offline operation. Siemens specifically describes the application as supporting maintenance tasks, inspection tours, safety checks, and task assignments from mobile devices.
+COMOS Mobile Worker provides a mobile interface for workers performing maintenance and inspection activities in industrial environments. Relevant features include task assignments, mobile inspection and safety checklists, photo/video documentation, task-status updates, and offline operation. Siemens specifically describes the application as supporting maintenance tasks, inspection tours, safety checks, and task assignments from mobile devices. [4]
 
 Our system will have a similar focus on field employees completing assigned work from a mobile device. Users will be able to view their assigned tasks, update task status, check off completed work, upload photos, and complete safety checklists. Like COMOS Mobile Worker, our application will allow workers to perform these activities at the worksite rather than requiring them to return to an office.
 
@@ -80,7 +80,7 @@ Our application has a narrower purpose. Workers receive assigned tasks and focus
 
 #### Fieldwire
 
-Fieldwire is a construction jobsite management software designed to connect field and office teams. Its relevant features for our system include task assignment and tracking, checklists, inspections, photos and videos, safety issues, and mobile access. Fieldwire describes its tasks as being used for work progress, inspections, safety issues, QA/QC issues, and other work that needs to be completed at the jobsite. Fieldworkers can complete these tasks through Android and iOS mobile applications.
+Fieldwire is a construction jobsite management software designed to connect field and office teams. Its relevant features for our system include task assignment and tracking, checklists, inspections, photos and videos, safety issues, and mobile access. Fieldwire describes its tasks as being used for work progress, inspections, safety issues, QA/QC issues, and other work that needs to be completed at the jobsite. Fieldworkers can complete these tasks through Android and iOS mobile applications. [2]
 
 Our system will share several of Fieldwire's core field capabilities. Users will be able to view assigned tasks, complete or check off tasks, track task status, upload photos, and complete safety checklists. Both systems are also designed around mobile use at the worksite. Fieldwire supports Android and allows workers to access and update project information from their mobile devices.
 
@@ -213,10 +213,10 @@ This decision was made through team discussion, as users may need to search Comp
 </figure>
 
 ### Bibliography
-Planera. “Modern CPM Scheduling | Planera,” n.d. [https://www.planera.io/]().
+[1] FieldAware by GPS Insight. “Best Field Service Management Software & Mobile App.,” November 14, 2025. https://www.fieldaware.com/.
 
-FieldAware by GPS Insight. “Best Field Service Management Software & Mobile App.,” November 14, 2025. https://www.fieldaware.com/.
+[2] Fieldwire by Hilti. “Real-Time Jobsite Management Software | Fieldwire by Hilti | Fieldwire by Hilti,” n.d. https://www.fieldwire.com/.
 
-Siemens. “Why COMOS Mobile Worker?,” n.d. https://www.siemens.com/en-us/products/comos/mobile-worker/.
+[3] Planera. “Modern CPM Scheduling | Planera,” n.d. [https://www.planera.io/]().
 
-Fieldwire by Hilti. “Real-Time Jobsite Management Software | Fieldwire by Hilti | Fieldwire by Hilti,” n.d. https://www.fieldwire.com/.
+[4] Siemens. “Why COMOS Mobile Worker?,” n.d. https://www.siemens.com/en-us/products/comos/mobile-worker/.
