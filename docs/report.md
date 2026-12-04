@@ -10,15 +10,14 @@ Luca Cosentino, Hudson Hadley, Anna Hutchins, Luke Murray under the direction of
 
 ### Introduction
 
-Field personnel at Orbital will be using a mobile device at work locations that may or may not have internet access. While at these sites, they can log into their account and view assigned tasks. Field personnel can open, review, save, attach files to, and complete existing assigned tasks from their mobile device and sync it with their servers once internet access is established.
+Field personnel at Orbital will be using a mobile device at work locations that may or may not have internet access. While at these sites, they can log into their account and view assigned tasks. Field personnel can open, review, save, attach photos to, and complete existing assigned tasks from their mobile device and sync it with their servers once internet access is established.
 
-Authorized admins at Orbital will be able to control and monitor field personnel as well as monitor their actions done on the application. While on the mobile application, admins will not create projects, assign tasks, nor manage the entire work management system. Admins still retain privileges from their desktop application.
 
 ### Representative Tasks
 
 These representative tasks are used to identify the essential use cases of the app. They show how a user might use the app to accomplish common goals and provide concrete workflows that our team can use when designing and evaluating the user interface.
 
-The tasks ensure that the design is based on actual user workflows rather than isolated features. They also provide a set of scenarios for testing our application and evaluating whether users can complete important tasks intuitively. Once the UI is designed, the team can walk through each representative task to verify that the user can clearly and efficiently replicate the user's workflow.
+The tasks ensure that the design is based on actual user workflows rather than isolated features. They also provide a set of scenarios for testing our application and evaluating whether users can complete important tasks intuitively. Once the UI is completed, the team can walk through each representative task to verify that the user can clearly and efficiently replicate the user's workflow.
 
 
 
@@ -27,28 +26,21 @@ The tasks ensure that the design is based on actual user workflows rather than i
 
 
 #### 2. Online user modifies task
-**MVP** Sarah is connected to the internet and has just finished one of her tasks. She opens her task and adds information about the electric panel she was working on, adding pictures from her device and modifying both the task and safety checklist based on her observations on the job. After reviewing, she submits the task and logs out of the app after receiving confirmation from WMS.
+**MVP** Sarah is connected to the internet and has just finished one of her tasks. She opens her task and adds information about the electric panel she was working on, adding pictures from her device and modifying the task based on her observations on the job. After reviewing, she submits the task and logs out of the app after receiving confirmation that it was sucessfully recieved by the WMS server.
 
 
 #### 3. User modifies tasks while offline
-Brian is preparing for a pipe inspection project the next day and wants to look for all the tasks he could need to work on. He searches for "pipe inspection" and filters by current task. He sees five upcoming tasks associated with this project and looks for the ones due the next day, then downloads the files, images, and checklist information he will need for offline work. The next day, in the field, Brian wants to modify a specific maintenance task he had downloaded with more information. He finds it among his other downloaded tasks and takes a few pictures of some wear on the piping and attaches them to the task. He then adds descriptions to each image on the location of the pipes in the photos. He also updates a few fields of the checklist connected to the task with information on pipe pressure. He saves the draft of the task to work on later after his lunch break. He sees the status indicating the task is saved locally and waiting to synchronize.
+Brian is preparing for a pipe inspection project the next day and wants to look for all the tasks he could need to work on. He searches for "pipe inspection" and filters by Current tasks. He sees five upcoming tasks associated with this project and looks for the ones due the next day, which have been automatically downloaded for offline work. The next day, in the field, Brian wants to modify a specific maintenance task with more information. He finds it among his tasks and takes a few pictures of some wear on the piping and attaches them to the task, adding descriptions to each image on the location of the pipes in the photos. He also updates a few fields of the checklist connected to the task with information on pipe pressure. He exits the app, planning on futher modifying the task after his lunch break.
 
 #### 4. User submits a task
-Melinda is in the field and has just completed an installation inspection. She enters comments about the installation status, location, and model into the fields of the checklist, making sure all required fields are filled. She reviews the task checklist, safety checklist, and images attached to the task and attempts to submit a task-completion request. She is alerted to a missing required task field, so she goes through the checklist again and updates a missing text field. On submitting a second time, she notices that her completion was saved locally and is waiting for synchronization. She walks into a nearby building with internet connection and receives confirmation that WMS accepted the completed task. She closes the app and leaves the work site in her blue 2005 mini cooper R50.
+**MVP** Melinda is in the field and has just completed an installation inspection. She enters comments about the installation status, location, and model into the fields of the checklist, making sure all required fields are filled. She reviews the task checklist and images attached to the task and attempts to submit a task-completion request. She is alerted to a missing required task field, so she goes through the checklist again and updates the missing text field. On submitting a second time, she notices that her completion was marked with the Pending status and is waiting for synchronization. She walks into a nearby building with internet connection and can see that WMS accepted the completed task. She closes the app and leaves the work site in her blue 2005 mini cooper R50.
 
 #### 5. Online user creates and submits a safety checklist 
-**MVP** Benkamin is online and beginning an inspection on a damaged industrial pump and starts a new Safety Checklist, associating it with the inspection task. He enters the project, client, work location, work description, personnel involved, and current site conditions. He records exposed wiring and other hazards and identifies the required controls and PPE. He reviews the checklist, adds the required crew signatures, and saves the task containing the checklist as a draft.
-
-#### 7. User signs out
-Janelle is in the middle of a work day when she is alerted to her authentication expiring. She logs back in and remains signed in for the rest of the day, and then signs out of WMS mobile once finished with work.
-
-#### 8. Offline user retries a failed submission
-Myron takes a picture of a leaky ceiling to attach to one of his tasks when offline, and sees that it's pending. He also completes the task checklist and submits it. Later when online, he sees that the image failed to upload and the checklist changes failed. He retries both changes using the saved local changes on his device, and the submission is successful.
+Benkamin is online and beginning an inspection on a damaged industrial pump and starts a new safety checklist, selecting the Electrical form type. He enters the name as "Initial Survey for Pump 4308" and adds the project, client, work location, work description, personnel involved, and current site conditions. He records exposed wiring and other hazards and identifies the required controls and PPE. He reviews the checklist and it as a draft. Later, after getting final signatures from the crew, Benkamin submits the checklist and sees confirmation that it was recieved by the WMS server.
 
 
-#### 9. User refreshes list of assigned tasks
-Erin is offline working on a downloaded task which is assigned to multiple users. She thinks another worker completed the task already but isn't sure. When Erin is back online, she refreshes her list of tasks and sees that it's been completed.
-
+#### 7. Offline user retries a failed submission
+Myron takes a picture of a leaky ceiling to attach to one of his tasks when offline, and sees that it's pending. He also completes the task checklist and submits it. Later when online, he recieves a notification telling him the image failed to upload and the checklist changes failed. He opens the app and hits a retry button, watching the submission load until the status changes to completed and he recieves a notification on its success.
 
 
 
@@ -74,7 +66,7 @@ The primary difference is the scope of the applications and the type of work bei
 
 Our system is more narrowly focused on employees completing assigned work within an industrial field environment. Workers will receive their tasks rather than create or manage schedules. The application will focus on completing tasks, documenting work through photographs, tracking task status, and completing safety checklists. A lot of functionality such as customer management, routing, invoicing, and broader scheduling and dispatching is outside the scope of our system.
 
-### Siemens COMOS Mobile Worker
+#### Siemens COMOS Mobile Worker
 
 COMOS Mobile Worker provides a mobile interface for workers performing maintenance and inspection activities in industrial environments. Relevant features include task assignments, mobile inspection and safety checklists, photo/video documentation, task-status updates, and offline operation. Siemens specifically describes the application as supporting maintenance tasks, inspection tours, safety checks, and task assignments from mobile devices.
 
@@ -86,7 +78,7 @@ The main difference is the scope of the information surrounding the worker's tas
 
 Our application has a narrower purpose. Workers receive assigned tasks and focus on completing and documenting those tasks. The system will not attempt to provide the broader engineering, asset-management, or enterprise-system functionality associated with COMOS. Our interface will instead concentrate on the immediate workflow of the employee performing the assigned work.
 
-### Fieldwire
+#### Fieldwire
 
 Fieldwire is a construction jobsite management software designed to connect field and office teams. Its relevant features for our system include task assignment and tracking, checklists, inspections, photos and videos, safety issues, and mobile access. Fieldwire describes its tasks as being used for work progress, inspections, safety issues, QA/QC issues, and other work that needs to be completed at the jobsite. Fieldworkers can complete these tasks through Android and iOS mobile applications.
 
@@ -99,6 +91,119 @@ The primary difference is the scope of the application and the workflow surround
 Our application will have a much narrower focus. Workers receive assigned tasks and complete them. They will not be responsible for creating project schedules, managing construction drawings, coordinating project participants, or managing the broader project. Our system instead focuses on the actions directly associated with completing assigned fieldwork.
 
 There is also a difference in the intended environment. Fieldwire is specifically designed for construction teams and jobsites, while our system is being developed for employees performing fieldwork for a company in the industrial sector. Although the environments differ, many of the representative tasks completing assigned work, documenting that work, performing inspections or safety checks, and updating task status are similar.
+
+
+#### Telegram
+
+One application we referenced in our UI decisions was Telegram [1]. One relevant feature is its search function. Instead of keeping a search bar at the top of the screen, it has a search icon which when selected takes you to a search screen [2] with a search bar and all your chats underneath it. This allows more screen space to be used by chats, and allowed for more filtering options without visual clutter. We took inspiration from this mode of organization and had our search feature instead switch to a similarly organized screen.
+
+<figure>
+  <img src="./tll.png" alt="Telegram home screen" width="300">
+  <figcaption>Figure 1: Telegram home screen with search icon in top right.</figcaption>
+</figure>
+
+
+<figure>
+  <img src="./tss.png" alt="search screen" width="300">
+  <figcaption>Figure 2: Telegram search screen showing filtering options and recent chats.</figcaption>
+</figure>
+
+
+
+#### Jira
+
+Another application we used to define the flow of our application was Jira. Jira is a very similar application in function, and the way they handle task information is very similar to our desired interface. On the main backlog list [3], most information is not shown. The title, status, and number of points is shown, similarly to our title, synch status, and due date. Once a task is selected, the description and all relevant 
+
+<figure>
+  <img src="./jt.png" alt="Telegram home screen" width="300">
+  <figcaption>Figure 1: Telegram home screen with search icon in top right.</figcaption>
+</figure>
+
+
+<figure>
+  <img src="./jb.png" alt="search screen" width="300">
+  <figcaption>Figure 2: Telegram search screen showing filtering options and recent chats.</figcaption>
+</figure>
+
+
+### Results from User Testing of UI Version 1.0
+
+#### Testing Procedure
+
+Users were asked to navigate the interface and complete representative tasks, including signing in, locating a task, completing or modifying a safety checklist, and submitting a task. Testing focused on observing whether users could navigate the interface, understand task and checklist statuses, and complete workflows without assistance. Users were also asked to provide an ease-of-use rating on a scale of 1 to 5.
+
+#### Participants
+A total of 10 users tested the interface. Eight were students, and two were clients. One client was a contact with Orbital, while the other was a professor serving as a client.
+
+#### Results
+
+Recorded ease-of-use ratings ranged from 4 to 5 out of 5, with an average of 4.31 among the eight testers with documented ratings.
+
+Testing revealed confusion surrounding task categories, checklist responses, navigation after submission, and the status of tasks submitted with poor or no connectivity.
+
+One significant issue identified was the lack of immediate feedback when submitting a checklist, leaving users unsure whether their submission had been successful. Although a text box containing submission details appeared at the top of the task screen, as shown in Figure 1, no immediate feedback was provided near the submission button itself.
+
+<figure>
+  <img src="./SubmissionScrn.png" alt="Submission screen" width="300">
+  <figcaption>Figure 1: Submission screen showing the submission text box.</figcaption>
+</figure>
+
+
+The interface also did not indicate when a task was pending submission due to a lack of connectivity. Instead, these tasks were categorized as completed even though the server had not yet processed them. Additionally, incomplete checklist fields were difficult to identify, as the only indication was a text message at the bottom of the screen listing the number of unfinished tasks, as seen in figure 2.
+
+<figure>
+  <img src="./subnum.png" alt="Submission screen" width="300">
+  <figcaption>Figure 2: Task screen showing the number of checklist items completed above the submit button.</figcaption>
+</figure>
+
+
+Another difficulty identified was that Current and Available tasks were displayed on separate tabs. Because these tasks were similar in nature, users felt that combining them into a single tab would provide a more intuitive experience. Users also expressed confusion about how to locate prerequisite tasks for a Current task.
+
+Finally, some users attempted to swipe between tasks but were unable to do so. This highlighted a common navigation convention that had not been considered in the initial prototype.
+
+
+### Improvements from UI Version 1.0 to Version 2.0
+
+#### Change One
+The Current and Available task tabs were merged into a single tab, with task statuses used to distinguish between Current, Available, Pending, and Completed tasks. This change was suggested by the client during user testing, as users may want to view all upcoming tasks in one location.
+
+<figure>
+   <img src="./bfTasks.jpg" width="300">
+  <figcaption>Figure 3: Tasks screen with Current, Available, and Completed tabs, before the change.</figcaption>
+</figure>
+
+
+
+<figure>
+   <img src="./afTasks.png" width="300">
+  <figcaption>Figure 4: Tasks screen with My Tasks and Completed tabs, after the change.</figcaption>
+</figure>
+
+
+
+#### Change Two
+The search bar previously located at the top of the task screen was replaced with a search icon. Selecting this icon opens a dedicated search screen containing filters and a list of all tasks.
+
+This decision was made through team discussion, as users may need to search Completed tasks in addition to Current and Available tasks. The original search bar also occupied more screen space than necessary, as shown in Figure 4, and did not provide sufficient space for additional functionality, such as filtering by task status.
+
+
+<figure>
+   <img src="./bfTasks.jpg" width="300">
+  <figcaption>Figure 5: Tasks screen with a search bar at the top of the screen, before the change.</figcaption>
+</figure>
+
+
+
+<figure>
+   <img src="./selectSearch.png" width="300">
+  <figcaption>Figure 6: Tasks screen with a search icon at the top of the screen, after the change.</figcaption>
+</figure>
+
+
+<figure>
+   <img src="./srch.png" width="300">
+  <figcaption>Figure 7: Search screen opened after search icon selected, after the change.</figcaption>
+</figure>
 
 ### Bibliography
 Planera. “Modern CPM Scheduling | Planera,” n.d. [https://www.planera.io/]().
