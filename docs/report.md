@@ -105,36 +105,80 @@ There is also a difference in the intended environment. Fieldwire is specificall
 
 #### Testing Procedure
 
-Users were asked to navigate the interface and complete representative tasks, including signing in, locating a task, completing or modifying a safety checklist, and submitting a task. The testing focused on observing whether users could navigate the interface, understand task and checklist states, and complete workflows without assistance. We also asked for an ease of use metric between 1 and 5.
+Users were asked to navigate the interface and complete representative tasks, including signing in, locating a task, completing or modifying a safety checklist, and submitting a task. Testing focused on observing whether users could navigate the interface, understand task and checklist statuses, and complete workflows without assistance. Users were also asked to provide an ease-of-use rating on a scale of 1 to 5.
 
 #### Participants
-
-We had 10 users test our interface. 8 were students, and two were clients. One of the clients was a contact with Orbital, and the other was a professor serving as a client.
+A total of 10 users tested the interface. Eight were students, and two were clients. One client was a contact with Orbital, while the other was a professor serving as a client.
 
 #### Results
 
-Recorded ease-of-use ratings ranged from 4 to 5 out of 5, with an average of 4.31 among the eight testers with documented ratings. 
-Testing showed confusion surrounding task categories, checklist responses, navigation after submission, and the status of tasks submitted under poor or absent connectivity.
+Recorded ease-of-use ratings ranged from 4 to 5 out of 5, with an average of 4.31 among the eight testers with documented ratings.
+
+Testing revealed confusion surrounding task categories, checklist responses, navigation after submission, and the status of tasks submitted with poor or no connectivity.
+
+One significant issue identified was the lack of immediate feedback when submitting a checklist, leaving users unsure whether their submission had been successful. Although a text box containing submission details appeared at the top of the task screen, as shown in Figure 1, no immediate feedback was provided near the submission button itself.
+
+<figure>
+  <img src="./SubmissionScrn.png" alt="Submission screen" width="300">
+  <figcaption>Figure 1: Submission screen showing the submission text box.</figcaption>
+</figure>
 
 
-![scrnshot1](./SubmissionScrn.png)
+The interface also did not indicate when a task was pending submission due to a lack of connectivity. Instead, these tasks were categorized as completed even though the server had not yet processed them. Additionally, incomplete checklist fields were difficult to identify, as the only indication was a text message at the bottom of the screen listing the number of unfinished tasks, as seen in figure 2.
 
-One major issue users found was that submitting a checklist didn't produce immediate feedback, leaving them unsure on the success of their submission. A textbox would appear at the top of the task with submission details as seen above, but there was no immediate feedback at the location of the submission button.
+<figure>
+  <img src="./subnum.png" alt="Submission screen" width="300">
+  <figcaption>Figure 2: Task screen showing the number of checklist items completed above the submit button.</figcaption>
+</figure>
 
-The interface also didn't show that the task was pending when offline, instead just categorizing it as completed when the server hadn't processed it. Uncompleted checklist fields were also not easy to find, since there was just text at the bottom saying the tasks not completed.
 
-Another difficulty users found was that Current and Available tasks were not on the same tab. Since these tasks were so similar, users expressed that combining the two tabs would be more intuitive. Users also expressed confusion on how to find the prerequisite tasks for a Current task.
+Another difficulty identified was that Current and Available tasks were displayed on separate tabs. Because these tasks were similar in nature, users felt that combining them into a single tab would provide a more intuitive experience. Users also expressed confusion about how to locate prerequisite tasks for a Current task.
 
-Users also attempted to swipe between tasks and were unable to, which showed a convention we hadn't considered in our initial prototype.
-
+Finally, some users attempted to swipe between tasks but were unable to do so. This highlighted a common navigation convention that had not been considered in the initial prototype.
 
 
 ### Improvements from UI Version 1.0 to Version 2.0
 
+#### Change One
+The Current and Available task tabs were merged into a single tab, with task statuses used to distinguish between Current, Available, Pending, and Completed tasks. This change was suggested by the client during user testing, as users may want to view all upcoming tasks in one location.
+
+<figure>
+   <img src="./bfTasks.jpg" width="300">
+  <figcaption>Figure 3: Tasks screen with Current, Available, and Completed tabs, before the change.</figcaption>
+</figure>
 
 
 
+<figure>
+   <img src="./afTasks.png" width="300">
+  <figcaption>Figure 4: Tasks screen with My Tasks and Completed tabs, after the change.</figcaption>
+</figure>
 
+
+
+#### Change Two
+The search bar previously located at the top of the task screen was replaced with a search icon. Selecting this icon opens a dedicated search screen containing filters and a list of all tasks.
+
+This decision was made through team discussion, as users may need to search Completed tasks in addition to Current and Available tasks. The original search bar also occupied more screen space than necessary, as shown in Figure 4, and did not provide sufficient space for additional functionality, such as filtering by task status.
+
+
+<figure>
+   <img src="./bfTasks.jpg" width="300">
+  <figcaption>Figure 5: Tasks screen with a search bar at the top of the screen, before the change.</figcaption>
+</figure>
+
+
+
+<figure>
+   <img src="./selectSearch.png" width="300">
+  <figcaption>Figure 6: Tasks screen with a search icon at the top of the screen, after the change.</figcaption>
+</figure>
+
+
+<figure>
+   <img src="./srch.png" width="300">
+  <figcaption>Figure 7: Search screen opened after search icon selected, after the change.</figcaption>
+</figure>
 
 ### Bibliography
 Planera. “Modern CPM Scheduling | Planera,” n.d. [https://www.planera.io/]().
