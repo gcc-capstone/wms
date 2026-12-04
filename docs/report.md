@@ -74,7 +74,7 @@ The primary difference is the scope of the applications and the type of work bei
 
 Our system is more narrowly focused on employees completing assigned work within an industrial field environment. Workers will receive their tasks rather than create or manage schedules. The application will focus on completing tasks, documenting work through photographs, tracking task status, and completing safety checklists. A lot of functionality such as customer management, routing, invoicing, and broader scheduling and dispatching is outside the scope of our system.
 
-### Siemens COMOS Mobile Worker
+#### Siemens COMOS Mobile Worker
 
 COMOS Mobile Worker provides a mobile interface for workers performing maintenance and inspection activities in industrial environments. Relevant features include task assignments, mobile inspection and safety checklists, photo/video documentation, task-status updates, and offline operation. Siemens specifically describes the application as supporting maintenance tasks, inspection tours, safety checks, and task assignments from mobile devices.
 
@@ -99,6 +99,42 @@ The primary difference is the scope of the application and the workflow surround
 Our application will have a much narrower focus. Workers receive assigned tasks and complete them. They will not be responsible for creating project schedules, managing construction drawings, coordinating project participants, or managing the broader project. Our system instead focuses on the actions directly associated with completing assigned fieldwork.
 
 There is also a difference in the intended environment. Fieldwire is specifically designed for construction teams and jobsites, while our system is being developed for employees performing fieldwork for a company in the industrial sector. Although the environments differ, many of the representative tasks completing assigned work, documenting that work, performing inspections or safety checks, and updating task status are similar.
+
+
+### Results from User Testing of UI Version 1.0
+
+#### Testing Procedure
+
+Users were asked to navigate the interface and complete representative tasks, including signing in, locating a task, completing or modifying a safety checklist, and submitting a task. The testing focused on observing whether users could navigate the interface, understand task and checklist states, and complete workflows without assistance. We also asked for an ease of use metric between 1 and 5.
+
+#### Participants
+
+We had 10 users test our interface. 8 were students, and two were clients. One of the clients was a contact with Orbital, and the other was a professor serving as a client.
+
+#### Results
+
+Recorded ease-of-use ratings ranged from 4 to 5 out of 5, with an average of 4.31 among the eight testers with documented ratings. 
+Testing showed confusion surrounding task categories, checklist responses, navigation after submission, and the status of tasks submitted under poor or absent connectivity.
+
+
+![scrnshot1](./SubmissionScrn.png)
+
+One major issue users found was that submitting a checklist didn't produce immediate feedback, leaving them unsure on the success of their submission. A textbox would appear at the top of the task with submission details as seen above, but there was no immediate feedback at the location of the submission button.
+
+The interface also didn't show that the task was pending when offline, instead just categorizing it as completed when the server hadn't processed it. Uncompleted checklist fields were also not easy to find, since there was just text at the bottom saying the tasks not completed.
+
+Another difficulty users found was that Current and Available tasks were not on the same tab. Since these tasks were so similar, users expressed that combining the two tabs would be more intuitive. Users also expressed confusion on how to find the prerequisite tasks for a Current task.
+
+Users also attempted to swipe between tasks and were unable to, which showed a convention we hadn't considered in our initial prototype.
+
+
+
+### Improvements from UI Version 1.0 to Version 2.0
+
+
+
+
+
 
 ### Bibliography
 Planera. “Modern CPM Scheduling | Planera,” n.d. [https://www.planera.io/]().
