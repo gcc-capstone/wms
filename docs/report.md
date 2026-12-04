@@ -78,7 +78,7 @@ The main difference is the scope of the information surrounding the worker's tas
 
 Our application has a narrower purpose. Workers receive assigned tasks and focus on completing and documenting those tasks. The system will not attempt to provide the broader engineering, asset-management, or enterprise-system functionality associated with COMOS. Our interface will instead concentrate on the immediate workflow of the employee performing the assigned work.
 
-### Fieldwire
+#### Fieldwire
 
 Fieldwire is a construction jobsite management software designed to connect field and office teams. Its relevant features for our system include task assignment and tracking, checklists, inspections, photos and videos, safety issues, and mobile access. Fieldwire describes its tasks as being used for work progress, inspections, safety issues, QA/QC issues, and other work that needs to be completed at the jobsite. Fieldworkers can complete these tasks through Android and iOS mobile applications.
 
@@ -91,6 +91,39 @@ The primary difference is the scope of the application and the workflow surround
 Our application will have a much narrower focus. Workers receive assigned tasks and complete them. They will not be responsible for creating project schedules, managing construction drawings, coordinating project participants, or managing the broader project. Our system instead focuses on the actions directly associated with completing assigned fieldwork.
 
 There is also a difference in the intended environment. Fieldwire is specifically designed for construction teams and jobsites, while our system is being developed for employees performing fieldwork for a company in the industrial sector. Although the environments differ, many of the representative tasks completing assigned work, documenting that work, performing inspections or safety checks, and updating task status are similar.
+
+
+#### Telegram
+
+One application we referenced in our UI decisions was Telegram [1]. One relevant feature is its search function. Instead of keeping a search bar at the top of the screen, it has a search icon which when selected takes you to a search screen [2] with a search bar and all your chats underneath it. This allows more screen space to be used by chats, and allowed for more filtering options without visual clutter. We took inspiration from this mode of organization and had our search feature instead switch to a similarly organized screen.
+
+<figure>
+  <img src="./tll.png" alt="Telegram home screen" width="300">
+  <figcaption>Figure 1: Telegram home screen with search icon in top right.</figcaption>
+</figure>
+
+
+<figure>
+  <img src="./tss.png" alt="search screen" width="300">
+  <figcaption>Figure 2: Telegram search screen showing filtering options and recent chats.</figcaption>
+</figure>
+
+
+
+#### Jira
+
+Another application we used to define the flow of our application was Jira. Jira is a very similar application in function, and the way they handle task information is very similar to our desired interface. On the main backlog list [3], most information is not shown. The title, status, and number of points is shown, similarly to our title, synch status, and due date. Once a task is selected, the description and all relevant 
+
+<figure>
+  <img src="./jt.png" alt="Telegram home screen" width="300">
+  <figcaption>Figure 1: Telegram home screen with search icon in top right.</figcaption>
+</figure>
+
+
+<figure>
+  <img src="./jb.png" alt="search screen" width="300">
+  <figcaption>Figure 2: Telegram search screen showing filtering options and recent chats.</figcaption>
+</figure>
 
 
 ### Results from User Testing of UI Version 1.0
