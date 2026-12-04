@@ -95,11 +95,13 @@ There is also a difference in the intended environment. Fieldwire is specificall
 
 #### Telegram
 
-One application we referenced in our UI decisions was Telegram [1]. One relevant feature is its search function. Instead of keeping a search bar at the top of the screen, it has a search icon which when selected takes you to a search screen [2] with a search bar and all your chats underneath it. This allows more screen space to be used by chats, and allowed for more filtering options without visual clutter. We took inspiration from this mode of organization and had our search feature instead switch to a similarly organized screen.
+One application we referenced when making UI design decisions was Telegram, seen in figure 1. One particularly relevant feature is its search function. Rather than keeping a search bar at the top of the main screen, Telegram uses a search icon that opens a dedicated search screen when selected, as seen in figure 2. This screen contains a search bar, filtering options, and a list of recent chats, as shown in Figures 1 and 2. [5]
+
+We liked this approach because it allows more screen space to be dedicated to the primary content while keeping search functionality easily accessible. It also provides additional room for filtering options without adding visual clutter to the main screen. We adopted this same organizational approach for our application, replacing the search bar on the task screen with a search icon that opens a separate screen containing search filters and a list of tasks.
 
 <figure>
   <img src="./tll.png" alt="Telegram home screen" width="300">
-  <figcaption>Figure 1: Telegram home screen with search icon in top right.</figcaption>
+  <figcaption>Figure 1: Telegram home screen with search icon in the top right.</figcaption>
 </figure>
 
 
@@ -112,17 +114,22 @@ One application we referenced in our UI decisions was Telegram [1]. One relevant
 
 #### Jira
 
-Another application we used to define the flow of our application was Jira. Jira is a very similar application in function, and the way they handle task information is very similar to our desired interface. On the main backlog list [3], most information is not shown. The title, status, and number of points is shown, similarly to our title, synch status, and due date. Once a task is selected, the description and all relevant 
+Another application we referenced when defining the workflow and organization of our application was Jira. Jira serves a similar purpose, and its approach to displaying task information aligns closely with our intended interface. On the main task board, tasks are organized into columns based on their status: To Do, In Progress, In Review, and Done. As shown in Figure 3, this column-based layout provides a clear visual distinction between task statuses and makes it easy for users to see where tasks stand in the overall workflow. We adopted a similar approach by organizing our tasks according to their status. [6]
+
+There are some differences between Jira's interface and our requirements. For example, our application needs to display the due date directly on each task. We will also combine Current and Available tasks into a single column rather than displaying them separately.
+
+When a task is selected, Jira displays additional information using expandable sections, as shown in Figure 4. We liked this approach because it allows users to access more detailed task information without displaying everything at once, reducing visual clutter. We incorporated a similar approach by using expandable sections to organize the additional information associated with each task.
+
 
 <figure>
-  <img src="./jt.png" alt="Telegram home screen" width="300">
-  <figcaption>Figure 1: Telegram home screen with search icon in top right.</figcaption>
+  <img src="./jt.jpg" alt="Telegram home screen" width="300">
+  <figcaption>Figure 3: Jira board with tasks organized into different status columns.</figcaption>
 </figure>
 
 
 <figure>
-  <img src="./jb.png" alt="search screen" width="300">
-  <figcaption>Figure 2: Telegram search screen showing filtering options and recent chats.</figcaption>
+  <img src="./jd.jpg" alt="search screen" width="300">
+  <figcaption>Figure 4: Jira task screen showing more detailed task information.</figcaption>
 </figure>
 
 
@@ -141,19 +148,19 @@ Recorded ease-of-use ratings ranged from 4 to 5 out of 5, with an average of 4.3
 
 Testing revealed confusion surrounding task categories, checklist responses, navigation after submission, and the status of tasks submitted with poor or no connectivity.
 
-One significant issue identified was the lack of immediate feedback when submitting a checklist, leaving users unsure whether their submission had been successful. Although a text box containing submission details appeared at the top of the task screen, as shown in Figure 1, no immediate feedback was provided near the submission button itself.
+One significant issue identified was the lack of immediate feedback when submitting a checklist, leaving users unsure whether their submission had been successful. Although a text box containing submission details appeared at the top of the task screen, as shown in Figure 5, no immediate feedback was provided near the submission button itself.
 
 <figure>
   <img src="./SubmissionScrn.png" alt="Submission screen" width="300">
-  <figcaption>Figure 1: Submission screen showing the submission text box.</figcaption>
+  <figcaption>Figure 5: Submission screen showing the submission text box.</figcaption>
 </figure>
 
 
-The interface also did not indicate when a task was pending submission due to a lack of connectivity. Instead, these tasks were categorized as completed even though the server had not yet processed them. Additionally, incomplete checklist fields were difficult to identify, as the only indication was a text message at the bottom of the screen listing the number of unfinished tasks, as seen in figure 2.
+The interface also did not indicate when a task was pending submission due to a lack of connectivity. Instead, these tasks were categorized as completed even though the server had not yet processed them. Additionally, incomplete checklist fields were difficult to identify, as the only indication was a text message at the bottom of the screen listing the number of unfinished tasks, as seen in figure 6.
 
 <figure>
   <img src="./subnum.png" alt="Submission screen" width="300">
-  <figcaption>Figure 2: Task screen showing the number of checklist items completed above the submit button.</figcaption>
+  <figcaption>Figure 6: Task screen showing the number of checklist items completed above the submit button.</figcaption>
 </figure>
 
 
@@ -169,14 +176,14 @@ The Current and Available task tabs were merged into a single tab, with task sta
 
 <figure>
    <img src="./bfTasks.jpg" width="300">
-  <figcaption>Figure 3: Tasks screen with Current, Available, and Completed tabs, before the change.</figcaption>
+  <figcaption>Figure 7: Tasks screen with Current, Available, and Completed tabs, before the change.</figcaption>
 </figure>
 
 
 
 <figure>
    <img src="./afTasks.png" width="300">
-  <figcaption>Figure 4: Tasks screen with My Tasks and Completed tabs, after the change.</figcaption>
+  <figcaption>Figure 8: Tasks screen with My Tasks and Completed tabs, after the change.</figcaption>
 </figure>
 
 
@@ -184,26 +191,27 @@ The Current and Available task tabs were merged into a single tab, with task sta
 #### Change Two
 The search bar previously located at the top of the task screen was replaced with a search icon. Selecting this icon opens a dedicated search screen containing filters and a list of all tasks.
 
-This decision was made through team discussion, as users may need to search Completed tasks in addition to Current and Available tasks. The original search bar also occupied more screen space than necessary, as shown in Figure 4, and did not provide sufficient space for additional functionality, such as filtering by task status.
+This decision was made through team discussion, as users may need to search Completed tasks in addition to Current and Available tasks. The original search bar also occupied more screen space than necessary, as shown in Figure 7, and did not provide sufficient space for additional functionality, such as filtering by task status.
 
 
 <figure>
    <img src="./bfTasks.jpg" width="300">
-  <figcaption>Figure 5: Tasks screen with a search bar at the top of the screen, before the change.</figcaption>
+  <figcaption>Figure 9: Tasks screen with a search bar at the top of the screen, before the change.</figcaption>
 </figure>
 
 
 
 <figure>
    <img src="./selectSearch.png" width="300">
-  <figcaption>Figure 6: Tasks screen with a search icon at the top of the screen, after the change.</figcaption>
+  <figcaption>Figure 10: Tasks screen with a search icon at the top of the screen, after the change.</figcaption>
 </figure>
 
 
 <figure>
    <img src="./srch.png" width="300">
-  <figcaption>Figure 7: Search screen opened after search icon selected, after the change.</figcaption>
+  <figcaption>Figure 11: Search screen opened after search icon selected, after the change.</figcaption>
 </figure>
+
 
 ### Bibliography
 [1] FieldAware by GPS Insight. “Best Field Service Management Software & Mobile App.,” November 14, 2025. https://www.fieldaware.com/.
@@ -213,3 +221,7 @@ This decision was made through team discussion, as users may need to search Comp
 [3] Planera. “Modern CPM Scheduling | Planera,” n.d. [https://www.planera.io/]().
 
 [4] Siemens. “Why COMOS Mobile Worker?,” n.d. https://www.siemens.com/en-us/products/comos/mobile-worker/.
+
+[5] Telegram FZ-LLC. Telegram. Android. Google Play. https://play.google.com/store/apps/details?id=org.telegram.messenger.
+
+[6] Atlassian. “Jira Cloud by Atlassian.” Google Play. Accessed December 4, 2026. https://play.google.com/store/apps/details?id=com.atlassian.android.jira.
