@@ -16,7 +16,7 @@
       },
       "predictiveBackGestureEnabled": false
     },
-    "platforms": ["android"],
+    "platforms": ["android", "web"],
     "plugins": [
       "expo-router",
       [
