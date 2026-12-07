@@ -16,6 +16,7 @@
       },
       "predictiveBackGestureEnabled": false
     },
+    "platforms": ["android"],
     "plugins": [
       "expo-router",
       [
@@ -31,6 +32,5 @@
       "typedRoutes": true,
       "reactCompiler": true
     }
-  },
-  "platforms": ["android"]
+  }
 }
