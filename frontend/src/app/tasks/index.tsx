@@ -10,6 +10,13 @@ export default function TaskListScreen() {
   // TODO: eventually this should pull from the backend API
   const tasks = mockResponse.tasks;
 
+  const visibleTasks = tasks.filter((task) => {
+    const isCompleted = Boolean(task.CompletedDate); // if a task has a completed date, it is completed
+
+    // If we are on myTasks, filter for uncomplete, and vice versa
+    return activeTab === "myTasks" ? !isCompleted : isCompleted;
+  })
+
   return (
     // tells the container to fill the available screen space
     <View style={{ flex: 1 }}> 
@@ -33,11 +40,12 @@ export default function TaskListScreen() {
         {activeTab === "myTasks" ? "Showing my tasks" : "Showing completed tasks"}
       </Text>
       <FlatList
-        data={tasks}
+        data={visibleTasks}
         keyExtractor={(task) => task.TaskID}
         renderItem={({ item }) => (
           <Text>{item.TaskName}</Text>
         )}
+        ListEmptyComponent={<Text>No tasks to show.</Text>}
       />
     </View>
   );
