@@ -21,9 +21,6 @@ export default function TaskListScreen() {
   return (
     // tells the container to fill the available screen space
     <View style={{ flex: 1, backgroundColor: "#f5f5f5" }}>
-      <Text>Tasks</Text>
-      <Text>Loaded {tasks.length} tasks</Text>
-
       <View style={{ flexDirection: "row" }}>
         <Button
           title="My Tasks"
@@ -36,10 +33,6 @@ export default function TaskListScreen() {
           disabled={activeTab === "completed"}
         />
       </View>
-
-      <Text>
-        {activeTab === "myTasks" ? "Showing my tasks" : "Showing completed tasks"}
-      </Text>
       <FlatList
         data={visibleTasks}
         keyExtractor={(task) => task.TaskID}
