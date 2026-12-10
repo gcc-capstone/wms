@@ -20,7 +20,7 @@ export default function TaskListScreen() {
 
   return (
     // tells the container to fill the available screen space
-    <View style={{ flex: 1 }}> 
+    <View style={{ flex: 1, backgroundColor: "#f5f5f5" }}>
       <Text>Tasks</Text>
       <Text>Loaded {tasks.length} tasks</Text>
 
@@ -53,7 +53,15 @@ export default function TaskListScreen() {
                 });
               }
             }
-            style={{ padding: 16 }}
+            style={{
+              padding: 16,
+              marginHorizontal: 16,
+              marginBottom: 12,
+              backgroundColor: "white",
+              borderWidth: 1,
+              borderColor: "#dddddd",
+              borderRadius: 12,
+            }}
           >
             <Text>{item.TaskName}</Text>
           </Pressable>
