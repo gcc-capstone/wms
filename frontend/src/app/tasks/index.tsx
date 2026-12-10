@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Button, FlatList, Text, View } from "react-native";
+import { router } from "expo-router";
+import { Button, FlatList, Text, View, Pressable } from "react-native";
 import mockResponse from "../../../mock/message.json";
 
 export default function TaskListScreen() {
@@ -43,7 +44,19 @@ export default function TaskListScreen() {
         data={visibleTasks}
         keyExtractor={(task) => task.TaskID}
         renderItem={({ item }) => (
-          <Text>{item.TaskName}</Text>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => {
+                router.push({
+                  pathname: "/tasks/[id]",
+                  params: { id: item.TaskID },
+                });
+              }
+            }
+            style={{ padding: 16 }}
+          >
+            <Text>{item.TaskName}</Text>
+          </Pressable>
         )}
         ListEmptyComponent={<Text>No tasks to show.</Text>}
       />
