@@ -1,3 +1,9 @@
+/* 
+TODO: Replace the mock json data with the actual API call
+  - replace json import with tasks stored in useState
+  - fetch tasks from useEffect when the screen opens
+  - Handle loading, failed requests, or empty results
+*/
 import { useState } from "react";
 import { router } from "expo-router";
 import { Button, FlatList, Text, View, Pressable } from "react-native";
