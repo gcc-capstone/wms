@@ -1,32 +1,31 @@
-import { router } from "expo-router";
-import { Button, StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import { Button, Text, View } from "react-native";
 
 export default function TaskListScreen() {
+  const [activeTab, setActiveTab] = useState<"myTasks" | "completed">(
+    "myTasks"
+  );
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Assigned Tasks</Text>
-      <Text>Your assigned tasks will appear here.</Text>
-      <Button
-        title="Preview example task"
-        onPress={() =>
-          router.push({
-            pathname: "/tasks/[id]",
-            params: { id: "example" },
-          })
-        }
-      />
+    <View>
+      <Text>Tasks</Text>
+
+      <View style={{ flexDirection: "row" }}>
+        <Button
+          title="My Tasks"
+          onPress={() => setActiveTab("myTasks")}
+          disabled={activeTab === "myTasks"}
+        />
+        <Button
+          title="Completed"
+          onPress={() => setActiveTab("completed")}
+          disabled={activeTab === "completed"}
+        />
+      </View>
+
+      <Text>
+        {activeTab === "myTasks" ? "Showing my tasks" : "Showing completed tasks"}
+      </Text>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 24,
-    gap: 16,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: "600",
-  },
-});
