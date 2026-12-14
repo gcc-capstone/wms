@@ -1,30 +1,10 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useReducer, type ReactNode } from "react";
 import mockResponse from "../../mock/message.json";
+import { taskReducer, type TaskState } from "../services/task-state";
 
-type ChecklistField = {
-  FormFieldID: string;
-  SortOrder: string;
-  label: string;
-  type: string;
-  required?: number;
-  Required?: string;
-  options?: { val: string; text: string }[];
-};
-type Task = Omit<
-  (typeof mockResponse.tasks)[number],
-  "CompletedDate" | "taskChecklist"
-> & {
-  CompletedDate: string | null;
-  taskChecklist: {
-    formFields: Record<string, ChecklistField | undefined> | ChecklistField[];
-  };
-};
-type TaskAnswers = Record<string, Record<string, string>>;
-
-type TasksContextValue = {
-  tasks: Task[];
-  answers: TaskAnswers;
+type TasksContextValue = TaskState & {
   updateAnswer: (taskId: string, fieldId: string, value: string) => void;
+  submitTask: (taskId: string) => void;
 };
 
 const TasksContext = createContext<TasksContextValue | null>(null);
@@ -32,21 +12,21 @@ const TasksContext = createContext<TasksContextValue | null>(null);
 // Session-only state: navigation preserves it; a reload restores the mock data.
 // Replace the initial data and submission action here when the API is connected.
 export function TaskProvider({ children }: { children: ReactNode }) {
-  const [tasks] = useState<Task[]>(mockResponse.tasks);
-  const [answers, setAnswers] = useState<TaskAnswers>({});
+  const [state, dispatch] = useReducer(taskReducer, {
+    tasks: mockResponse.tasks,
+    answers: {},
+  });
 
   function updateAnswer(taskId: string, fieldId: string, value: string) {
-    const task = tasks.find((item) => item.TaskID === taskId);
-    if (!task || task.CompletedDate) return;
+    dispatch({ type: "answer", taskId, fieldId, value });
+  }
 
-    setAnswers((previous) => ({
-      ...previous,
-      [taskId]: { ...previous[taskId], [fieldId]: value },
-    }));
+  function submitTask(taskId: string) {
+    dispatch({ type: "submit", taskId, completedDate: new Date().toISOString() });
   }
 
   return (
-    <TasksContext.Provider value={{ tasks, answers, updateAnswer }}>
+    <TasksContext.Provider value={{ ...state, updateAnswer, submitTask }}>
       {children}
     </TasksContext.Provider>
   );

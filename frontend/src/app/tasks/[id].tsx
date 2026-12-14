@@ -2,18 +2,16 @@ import { useLocalSearchParams } from "expo-router";
 import { StyleSheet, Text, View, Button, TextInput, ScrollView } from "react-native";
 import { useTasks } from "../../hooks/use-tasks";
 import { useState } from "react";
+import { hasMissingRequiredAnswers, taskFields } from "../../services/task-state";
 
 export default function TaskDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { tasks, answers: taskAnswers, updateAnswer: updateTaskAnswer } = useTasks();
+  const { tasks, answers: taskAnswers, updateAnswer: updateTaskAnswer, submitTask } = useTasks();
   const task = tasks.find((item) => item.TaskID === id);
-  const fields = task
-  ? Object.values(task.taskChecklist.formFields).filter((field) => field !== undefined).sort(
-      (a, b) => Number(a.SortOrder) - Number(b.SortOrder)
-    )
-  : [];
+  const fields = task ? taskFields(task) : [];
   const answers = taskAnswers[id] ?? {};
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const missingAnswers = task ? hasMissingRequiredAnswers(task, answers) : false;
 
 function updateAnswer(fieldId: string, value: string) {
   updateTaskAnswer(id, fieldId, value);
@@ -59,7 +57,7 @@ function updateAnswer(fieldId: string, value: string) {
                 }
               />
 
-              {openDropdown === fieldId &&
+              {!task?.CompletedDate && openDropdown === fieldId &&
                 field.options?.map((option) => (
                   <Button
                     key={option.val}
@@ -87,6 +85,21 @@ function updateAnswer(fieldId: string, value: string) {
         </View>
       );
     })}
+
+    {task && (
+      task.CompletedDate ? (
+        <Text>Task completed. Answers are read-only.</Text>
+      ) : (
+        <View style={{ gap: 8 }}>
+          {missingAnswers && <Text>Answer all required questions before submitting.</Text>}
+          <Button
+            title="Submit task"
+            disabled={missingAnswers}
+            onPress={() => submitTask(task.TaskID)}
+          />
+        </View>
+      )
+    )}
   </ScrollView>
 );
 }
