@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from "expo-router";
-import { StyleSheet, Text, View, Button, TextInput, ScrollView } from "react-native";
+import { StyleSheet, Text, View, Button, TextInput, ScrollView, Pressable } from "react-native";
 import { useTasks } from "../../hooks/use-tasks";
-import { useState } from "react";
+import { useRef, useState, type ComponentRef } from "react";
 import { hasMissingRequiredAnswers, taskFields } from "../../services/task-state";
 
 export default function TaskDetailScreen() {
@@ -12,13 +12,35 @@ export default function TaskDetailScreen() {
   const answers = taskAnswers[id] ?? {};
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const missingAnswers = task ? hasMissingRequiredAnswers(task, answers) : false;
+  const screenRef = useRef<ComponentRef<typeof View>>(null);
+  const submitRef = useRef<ComponentRef<typeof View>>(null);
+  const [confirmationBottom, setConfirmationBottom] = useState<number | null>(null);
+
+  function openConfirmation() {
+    // Measure relative to the screen so the overlay stays outside the scroll layout.
+    submitRef.current?.measureInWindow((_x, buttonY) => {
+      screenRef.current?.measureInWindow((_screenX, screenY, _width, height) => {
+        setConfirmationBottom(screenY + height - buttonY + 8);
+      });
+    });
+  }
 
 function updateAnswer(fieldId: string, value: string) {
   updateTaskAnswer(id, fieldId, value);
 }
 
   return (
-  <ScrollView contentContainerStyle={styles.container}>
+  <View
+    ref={screenRef}
+    collapsable={false}
+    style={styles.screen}
+    onLayout={() => setConfirmationBottom(null)}
+  >
+  <ScrollView
+    contentContainerStyle={styles.container}
+    onScroll={() => setConfirmationBottom(null)}
+    scrollEventThrottle={16}
+  >
     <Text style={styles.title}>{task?.TaskName ?? "Task not found"}</Text>
     <Text>Task ID: {id}</Text>
 
@@ -92,19 +114,58 @@ function updateAnswer(fieldId: string, value: string) {
       ) : (
         <View style={{ gap: 8 }}>
           {missingAnswers && <Text>Answer all required questions before submitting.</Text>}
-          <Button
-            title="Submit task"
-            disabled={missingAnswers}
-            onPress={() => submitTask(task.TaskID)}
-          />
+          <View ref={submitRef} collapsable={false}>
+            <Button
+              title="Submit task"
+              disabled={missingAnswers}
+              onPress={openConfirmation}
+            />
+          </View>
         </View>
       )
     )}
   </ScrollView>
+  {confirmationBottom !== null && task && !task.CompletedDate && !missingAnswers && (
+    <View style={StyleSheet.absoluteFill} onAccessibilityEscape={() => setConfirmationBottom(null)}>
+      <Pressable
+        style={StyleSheet.absoluteFill}
+        accessibilityRole="button"
+        accessibilityLabel="Dismiss submission confirmation"
+        onPress={() => setConfirmationBottom(null)}
+      />
+      <View style={[styles.confirmation, { bottom: confirmationBottom }]}>
+        <Button
+          title="Submit"
+          accessibilityLabel="Confirm task submission"
+          onPress={() => {
+            setConfirmationBottom(null);
+            setOpenDropdown(null);
+            submitTask(task.TaskID);
+          }}
+        />
+      </View>
+    </View>
+  )}
+  </View>
 );
 }
 
 const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+  },
+  confirmation: {
+    position: "absolute",
+    right: 24,
+    minWidth: 140,
+    padding: 8,
+    backgroundColor: "white",
+    borderWidth: 1,
+    borderColor: "#dddddd",
+    borderRadius: 8,
+    elevation: 4,
+    boxShadow: "0 2px 8px rgba(0, 0, 0, 0.15)",
+  },
   container: {
     padding: 24,
     gap: 16,
