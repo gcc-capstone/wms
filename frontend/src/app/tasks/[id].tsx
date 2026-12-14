@@ -1,24 +1,22 @@
 import { useLocalSearchParams } from "expo-router";
 import { StyleSheet, Text, View, Button, TextInput, ScrollView } from "react-native";
-import mockResponse from "../../../mock/message.json";
+import { useTasks } from "../../hooks/use-tasks";
 import { useState } from "react";
 
 export default function TaskDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const task = mockResponse.tasks.find((item) => item.TaskID === id);
+  const { tasks, answers: taskAnswers, updateAnswer: updateTaskAnswer } = useTasks();
+  const task = tasks.find((item) => item.TaskID === id);
   const fields = task
-  ? Object.values(task.taskChecklist.formFields).sort(
+  ? Object.values(task.taskChecklist.formFields).filter((field) => field !== undefined).sort(
       (a, b) => Number(a.SortOrder) - Number(b.SortOrder)
     )
   : [];
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const answers = taskAnswers[id] ?? {};
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
 function updateAnswer(fieldId: string, value: string) {
-  setAnswers((previous) => ({
-    ...previous,
-    [fieldId]: value,
-  }));
+  updateTaskAnswer(id, fieldId, value);
 }
 
   return (

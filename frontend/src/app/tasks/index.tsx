@@ -1,21 +1,14 @@
-/* 
-TODO: Replace the mock json data with the actual API call
-  - replace json import with tasks stored in useState
-  - fetch tasks from useEffect when the screen opens
-  - Handle loading, failed requests, or empty results
-*/
 import { useState } from "react";
 import { router } from "expo-router";
 import { Button, FlatList, Text, View, Pressable } from "react-native";
-import mockResponse from "../../../mock/message.json";
+import { useTasks } from "../../hooks/use-tasks";
 
 export default function TaskListScreen() {
   const [activeTab, setActiveTab] = useState<"myTasks" | "completed">(
     "myTasks"
   );
 
-  // TODO: eventually this should pull from the backend API
-  const tasks = mockResponse.tasks;
+  const { tasks } = useTasks();
 
   const visibleTasks = tasks.filter((task) => {
     const isCompleted = Boolean(task.CompletedDate); // if a task has a completed date, it is completed
