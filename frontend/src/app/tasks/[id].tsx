@@ -3,6 +3,7 @@ import { StyleSheet, Text, View, Button, TextInput, ScrollView, Pressable } from
 import { useTasks } from "../../hooks/use-tasks";
 import { useRef, useState, type ComponentRef } from "react";
 import { hasMissingRequiredAnswers, taskFields } from "../../services/task-state";
+import { displayText } from "../../utils/display-text";
 
 export default function TaskDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -52,14 +53,14 @@ function updateAnswer(fieldId: string, value: string) {
 
       return (
         <View key={fieldId} style={{ gap: 8 }}>
-          <Text>{field.label}</Text>
+          <Text>{displayText(field.label)}</Text>
 
           {field.type === "button_select" &&
             "options" in field &&
             field.options?.map((option) => (
               <Button
                 key={option.val}
-                title={`${answer === option.val ? "Selected: " : ""}${option.text.replaceAll("\\/", "/")}`}
+                title={`${answer === option.val ? "Selected: " : ""}${displayText(option.text)}`}
                 disabled={Boolean(task?.CompletedDate)}
                 onPress={() => updateAnswer(fieldId, option.val)}
               />
@@ -69,9 +70,9 @@ function updateAnswer(fieldId: string, value: string) {
             <>
               <Button
                 title={
-                  field.options
+                  displayText(field.options
                     ?.find((option) => option.val === answer)
-                    ?.text.replaceAll("\\/", "/") ?? "Select an answer"
+                    ?.text ?? "Select an answer")
                 }
                 disabled={Boolean(task?.CompletedDate)}
                 onPress={() =>
@@ -83,7 +84,7 @@ function updateAnswer(fieldId: string, value: string) {
                 field.options?.map((option) => (
                   <Button
                     key={option.val}
-                    title={option.text.replaceAll("\\/", "/")}
+                    title={displayText(option.text)}
                     onPress={() => {
                       updateAnswer(fieldId, option.val);
                       setOpenDropdown(null);
@@ -95,7 +96,7 @@ function updateAnswer(fieldId: string, value: string) {
 
           {(field.type === "text" || field.type === "textarea") && (
             <TextInput
-              accessibilityLabel={field.label}
+              accessibilityLabel={displayText(field.label)}
               value={answer}
               onChangeText={(text) => updateAnswer(fieldId, text)}
               editable={!task?.CompletedDate}
