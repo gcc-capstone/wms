@@ -34,10 +34,14 @@ export function taskFields(task: Task) {
     .sort((a, b) => Number(a.SortOrder) - Number(b.SortOrder));
 }
 
+export function isRequiredField(field: ChecklistField) {
+  return field.required === 1 || field.Required === "1";
+}
+
 export function hasMissingRequiredAnswers(task: Task, answers: Record<string, string>) {
   return taskFields(task).some(
     (field) =>
-      (field.required === 1 || field.Required === "1") &&
+      isRequiredField(field) &&
       !answers[field.FormFieldID]?.trim(),
   );
 }

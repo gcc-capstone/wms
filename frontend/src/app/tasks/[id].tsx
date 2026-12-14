@@ -2,7 +2,7 @@ import { useLocalSearchParams } from "expo-router";
 import { StyleSheet, Text, View, Button, TextInput, ScrollView, Pressable } from "react-native";
 import { useTasks } from "../../hooks/use-tasks";
 import { useRef, useState, type ComponentRef } from "react";
-import { hasMissingRequiredAnswers, taskFields } from "../../services/task-state";
+import { hasMissingRequiredAnswers, isRequiredField, taskFields } from "../../services/task-state";
 import { displayText } from "../../utils/display-text";
 
 export default function TaskDetailScreen() {
@@ -53,7 +53,12 @@ function updateAnswer(fieldId: string, value: string) {
 
       return (
         <View key={fieldId} style={{ gap: 8 }}>
-          <Text>{displayText(field.label)}</Text>
+          <Text>
+            {displayText(field.label)}
+            {isRequiredField(field) && (
+              <Text style={styles.required} accessibilityLabel="required"> *</Text>
+            )}
+          </Text>
 
           {field.type === "button_select" &&
             "options" in field &&
@@ -167,6 +172,9 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     elevation: 4,
     boxShadow: "0 2px 8px rgba(0, 0, 0, 0.15)",
+  },
+  required: {
+    color: "#b91c1c",
   },
   submission: {
     marginTop: 64,
