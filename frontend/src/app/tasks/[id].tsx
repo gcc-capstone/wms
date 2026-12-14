@@ -113,7 +113,7 @@ function updateAnswer(fieldId: string, value: string) {
       task.CompletedDate ? (
         <Text>Task completed. Answers are read-only.</Text>
       ) : (
-        <View style={{ gap: 8 }}>
+        <View style={styles.submission}>
           {missingAnswers && <Text>Answer all required questions before submitting.</Text>}
           <View ref={submitRef} collapsable={false}>
             <Button
@@ -157,7 +157,8 @@ const styles = StyleSheet.create({
   },
   confirmation: {
     position: "absolute",
-    right: 24,
+    left: "50%",
+    transform: [{ translateX: "-50%" }],
     minWidth: 140,
     padding: 8,
     backgroundColor: "white",
@@ -166,6 +167,10 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     elevation: 4,
     boxShadow: "0 2px 8px rgba(0, 0, 0, 0.15)",
+  },
+  submission: {
+    marginTop: 64,
+    gap: 8,
   },
   container: {
     padding: 24,
