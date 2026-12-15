@@ -2,8 +2,25 @@ import { useState } from "react";
 import { router } from "expo-router";
 import { Button, FlatList, Text, View, Pressable } from "react-native";
 import { useTasks } from "../../hooks/use-tasks";
+import { useAuth } from "../../hooks/useAuth";
 
 export default function TaskListScreen() {
+  const { logout, user, getAccessToken } = useAuth();
+  async function handleLogout() {
+    try {
+      await logout();
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
+  }
+  async function testCredentials() {
+    try {
+      const token = await getAccessToken();
+      console.log("Has access token:", !!token);
+    } catch (error) {
+      console.error("Failed to retrieve token:", error);
+    }
+  }
   const [activeTab, setActiveTab] = useState<"myTasks" | "completed">(
     "myTasks"
   );
@@ -60,6 +77,10 @@ export default function TaskListScreen() {
         )}
         ListEmptyComponent={<Text>No tasks to show.</Text>}
       />
+      <Text>Signed in as: {user?.email}</Text>
+      <Button title="Test credentials" onPress={testCredentials} />
+      <Button title="Sign out" onPress={handleLogout} />
     </View>
+    
   );
 }
