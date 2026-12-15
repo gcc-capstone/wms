@@ -5,13 +5,13 @@ import { authConfig } from "../config/auth";
 import { TaskProvider } from "../hooks/use-tasks";
 
 function RootNavigator() {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { user, isAuthenticated, isLoading } = useAuth();
 
   if (isLoading) {
     return null;
   }
   return (
-    <TaskProvider>
+    <TaskProvider key={user?.sub ?? "signed-out"}>
     <Stack>
       <Stack.Protected guard={!isAuthenticated}>
         <Stack.Screen name="index" options={{ title: "Login" }} />

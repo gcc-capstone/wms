@@ -38,7 +38,6 @@ export default function TaskListScreen() {
     // tells the container to fill the available screen space
     <View style={{ flex: 1, backgroundColor: "#f5f5f5" }}>
       <View style={{ flexDirection: "row" }}>
-        <Text>Signed in as: {user?.email}</Text>
         <Button
           title="My Tasks"
           onPress={() => setActiveTab("myTasks")}
@@ -78,6 +77,7 @@ export default function TaskListScreen() {
         )}
         ListEmptyComponent={<Text>No tasks to show.</Text>}
       />
+      <Text>Signed in as: {user?.email}</Text>
       <Button title="Test credentials" onPress={testCredentials} />
       <Button title="Sign out" onPress={handleLogout} />
     </View>
