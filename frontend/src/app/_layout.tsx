@@ -2,7 +2,7 @@ import { Stack } from "expo-router";
 import { Auth0Provider } from "react-native-auth0";
 import { useAuth } from "../hooks/useAuth";
 import { authConfig } from "../config/auth";
-
+import { TaskProvider } from "../hooks/use-tasks";
 
 function RootNavigator() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -10,8 +10,8 @@ function RootNavigator() {
   if (isLoading) {
     return null;
   }
-
   return (
+    <TaskProvider>
     <Stack>
       <Stack.Protected guard={!isAuthenticated}>
         <Stack.Screen name="index" options={{ title: "Login" }} />
@@ -22,6 +22,7 @@ function RootNavigator() {
         <Stack.Screen name="tasks/[id]" options={{ title: "Task Details" }} />
       </Stack.Protected>
     </Stack>
+    </TaskProvider>
   );
 }
 
