@@ -1,15 +1,21 @@
-import { router } from "expo-router";
 import { Button, StyleSheet, Text, View } from "react-native";
+import { useAuth } from "../hooks/useAuth";
 
 export default function LoginScreen() {
+  const { login, user, isLoading } = useAuth();
+  async function handleLogin() {
+    try {
+      await login();
+    } catch (error) {
+      console.error("Login failed:", error);
+    }
+  }
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>WMS Mobile</Text>
-      <Text>Login form coming soon.</Text>
-      <Button
-        title="Preview task list"
-        onPress={() => router.push("/tasks")}
-      />
+      <Button title="Sign in" onPress={handleLogin} />
+      <Text>{user ? `Welcome, ${user.name}` : "Not signed in"}</Text>    
     </View>
   );
 }
